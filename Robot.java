@@ -4,32 +4,24 @@
 
 package frc.robot;
 
-import org.xml.sax.SAXException;
+import com.revrobotics.CANSparkMax;
+import com.revrobotics.CANSparkMaxLowLevel.MotorType;
 
-import edu.wpi.first.wpilibj.DoubleSolenoid;
 import edu.wpi.first.wpilibj.Joystick;
-import edu.wpi.first.wpilibj.PneumaticsModuleType;
 import edu.wpi.first.wpilibj.TimedRobot;
-import edu.wpi.first.wpilibj.DoubleSolenoid.Value;
-import edu.wpi.first.wpilibj.drive.DifferentialDrive;
-import edu.wpi.first.wpilibj.motorcontrol.MotorController;
-import edu.wpi.first.wpilibj.motorcontrol.MotorControllerGroup;
-import edu.wpi.first.wpilibj.motorcontrol.Spark;
+import edu.wpi.first.wpilibj.drive.MecanumDrive;
 
 
 public class Robot extends TimedRobot {
-  Joystick stick= new Joystick(0);
-  Spark RF = new Spark(0);
-  Spark LF = new Spark(1);
-  Spark LR = new Spark(8);
-  Spark RR =new Spark(9);
-  MotorControllerGroup R =new MotorControllerGroup(RF,RR);
-  MotorControllerGroup L=new MotorControllerGroup(LF, LR);
-  DifferentialDrive drive=new DifferentialDrive(L,R);
-  DoubleSolenoid rg=new DoubleSolenoid(PneumaticsModuleType.CTREPCM, 4, 5);
-  DoubleSolenoid lg=new DoubleSolenoid(PneumaticsModuleType.CTREPCM, 7, 6);
+  Joystick stick=new Joystick(0);
+  CANSparkMax LF=new CANSparkMax(3, MotorType.kBrushless);
+  CANSparkMax LR=new CANSparkMax(4, MotorType.kBrushless);
+  CANSparkMax RF=new CANSparkMax(1, MotorType.kBrushless);
+  CANSparkMax RR=new CANSparkMax(2, MotorType.kBrushless);
+  MecanumDrive abc=new MecanumDrive(LF, LR, RF, RR);
 
-
+  //MecanumDrive abc=
+  
   @Override
   public void robotInit() {}
 
@@ -47,23 +39,8 @@ public class Robot extends TimedRobot {
 
   @Override
   public void teleopPeriodic() {
-    drive.tankDrive(-0.7*stick.getRawAxis(1),0.7*stick.getRawAxis(5));
-
-    if(stick.getRawButtonPressed(1)){
-      rg.set(Value.kForward);
-      lg.set(Value.kForward);
-    }else if(stick.getRawButtonPressed(2)){
-      rg.set(Value.kReverse);
-      lg.set(Value.kReverse);
-    } else{
-      rg.set(Value.kOff);
-      lg.set(Value.kOff);
-
-    }
+    abc.driveCartesian(0.7*stick.getRawAxis(1),0.7*stick.getRawAxis(0),0.7*stick.getRawAxis(4));
   }
-    
-
-   
 
   @Override
   public void disabledInit() {}
